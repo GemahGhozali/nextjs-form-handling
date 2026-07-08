@@ -1,6 +1,7 @@
 import "./globals.css";
 import { Metadata } from "next";
 import { Space_Grotesk } from "next/font/google";
+import ToastProvider from "@/providers/toast";
 import TanstackQueryProvider from "@/providers/tanstack-query";
 
 const spaceGrotesk = Space_Grotesk({
@@ -18,7 +19,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${spaceGrotesk.variable} h-full antialiased`}>
       <body className="h-full">
-        <TanstackQueryProvider>{children}</TanstackQueryProvider>
+        <TanstackQueryProvider>
+          <ToastProvider />
+          {children}
+        </TanstackQueryProvider>
       </body>
     </html>
   );
