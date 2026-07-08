@@ -1,7 +1,7 @@
 import "./globals.css";
 import { Metadata } from "next";
 import { Space_Grotesk } from "next/font/google";
-import TanstackQueryProvider from "@/libs/query-client";
+import TanstackQueryProvider from "@/providers/tanstack-query";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
