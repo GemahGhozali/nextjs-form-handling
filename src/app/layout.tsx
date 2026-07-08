@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${spaceGrotesk.variable} h-full antialiased`}>
-      <body className="h-full">
+      <body className="h-full bg-neutral-50">
         <TanstackQueryProvider>
           <ToastProvider />
           {children}
