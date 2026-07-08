@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Gender {
+  Male
+  Female
+}
+
+enum EmploymentType {
+  FullTime
+  PartTime
+  Contract
+}
+
+model Employee {
+  id             Int            @id @default(autoincrement())
+  fullName       String         @db.VarChar(100)
+  email          String         @unique
+  age            Int
+  salary         Int
+  dateOfBirth    DateTime       @db.Date
+  gender         Gender
+  employmentType EmploymentType
+  avatar         String
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+}
