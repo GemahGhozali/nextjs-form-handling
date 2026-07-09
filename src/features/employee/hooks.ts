@@ -1,8 +1,9 @@
 import toast from "react-hot-toast";
 import { useForm } from "react-hook-form";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { createEmployee } from "./actions";
+import { getAllEmployees } from "./queries";
 import { employeeSchema, EmployeeInput } from "./schemas";
 
 export function useEmployeeForm() {
@@ -40,4 +41,11 @@ export function useEmployeeForm() {
   const onSubmit = form.handleSubmit((data) => mutate(data));
 
   return { form, onSubmit, isPending, result: data };
+}
+
+export function useEmployees() {
+  return useQuery({
+    queryKey: ["employee"],
+    queryFn: getAllEmployees,
+  });
 }

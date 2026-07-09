@@ -1,17 +1,13 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
-import { getAllEmployees } from "../queries";
+import { useEmployees } from "../hooks";
 import EmployeeListSkeleton from "./employee-list-skeleton";
 import EmployeeListEmpty from "./employee-list-empty";
 import EmployeeListError from "./employee-list-error";
 import EmployeeCard from "./employee-card";
 
 export default function EmployeeList() {
-  const { data, isPending, isFetching, isError, refetch } = useQuery({
-    queryKey: ["employee"],
-    queryFn: getAllEmployees,
-  });
+  const { data, isPending, isFetching, isError, refetch } = useEmployees();
 
   const renderEmployees = () => {
     if (isPending || isFetching) return <EmployeeListSkeleton />;
