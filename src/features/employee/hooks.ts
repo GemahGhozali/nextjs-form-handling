@@ -54,10 +54,7 @@ export function useDeleteEmployee() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (id: number) => {
-      await new Promise((resolve) => setTimeout(resolve, 3000));
-      return await deleteEmployee(id);
-    },
+    mutationFn: (id: number) => deleteEmployee(id),
     onSuccess: (response) => {
       if (!response.success) return toast.error(response.message);
       toast.success(response.message);
