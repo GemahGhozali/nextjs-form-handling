@@ -17,6 +17,7 @@ export function useEmployeeForm() {
       fullName: "",
       email: "",
       salary: undefined,
+      dateOfBirth: undefined,
     },
   });
 

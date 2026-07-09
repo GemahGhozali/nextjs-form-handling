@@ -73,6 +73,28 @@ export default function EmployeeForm() {
         )}
       />
 
+      <Controller
+        name="dateOfBirth"
+        control={form.control}
+        render={({ field, fieldState }) => (
+          <div className="space-y-1.5">
+            <label htmlFor="dateOfBirth" className="block text-sm font-medium">
+              Date Of Birth
+            </label>
+            <input
+              {...field}
+              id="dateOfBirth"
+              type="date"
+              disabled={isPending}
+              className="w-full rounded-full bg-neutral-100 py-3 px-4"
+              value={field.value instanceof Date ? field.value.toISOString().split("T")[0] : ""}
+              onChange={(e) => field.onChange(e.target.value !== "" ? e.target.valueAsDate : undefined)}
+            />
+            {fieldState.error && <p className="text-red-500 text-xs">{fieldState.error.message}</p>}
+          </div>
+        )}
+      />
+
       {/* Submit Button */}
       <button
         type="submit"
