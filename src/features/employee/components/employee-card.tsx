@@ -1,4 +1,4 @@
-// import Image from "next/image";
+import Image from "next/image";
 import { EmployeeListItem } from "../types";
 import { PenNewSquare, TrashBinTrash } from "@solar-icons/react-perf/Outline";
 
@@ -11,7 +11,7 @@ export default function EmployeeCard({ employee, onDelete }: EmployeeCardProps) 
   return (
     <div className="p-4 bg-white border border-neutral-300 rounded-xl flex justify-between items-end">
       <div className="flex items-center gap-4">
-        {/* <Image src={employee.avatar} alt={employee.fullName} width={60} height={60} className="size-[60px] rounded-full object-cover shrink-0" /> */}
+        <Image src={employee.avatar} alt={employee.fullName} width={60} height={60} className="size-[60px] rounded-full object-cover shrink-0" />
         <div>
           <h5>{employee.fullName}</h5>
           <p>{employee.email}</p>

@@ -8,7 +8,10 @@ export const employeeSchema = z.object({
   dateOfBirth: z.date("Date of birth must filled with correct format"),
   gender: z.enum(Gender, "Gender must be 'Male' or 'Female'"),
   employmentType: z.enum(EmploymentType, "Employment type must 'Full Time', 'Part Time' or 'Contract'"),
-  // avatar: z.file("Avatar wajib diupload").max(2 * 1024 * 1024, "Ukuran avatar maksimal 2MB"),
+  avatar: z
+    .file("Avatar is required")
+    .max(2 * 1024 * 1024, "Maximal size is 2 MB")
+    .mime(["image/jpeg", "image/jpg", "image/png", "image/webp"]),
 });
 
 export type EmployeeInput = z.infer<typeof employeeSchema>;

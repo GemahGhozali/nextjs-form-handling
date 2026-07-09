@@ -20,6 +20,7 @@ export function useEmployeeForm() {
       dateOfBirth: undefined,
       gender: "Male",
       employmentType: "FullTime",
+      avatar: undefined,
     },
   });
 

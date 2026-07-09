@@ -14,7 +14,7 @@ export default function EmployeeForm() {
         control={form.control}
         render={({ field, fieldState }) => (
           <div className="space-y-1.5">
-            <label htmlFor="fullName" className="block text-sm font-medium">
+            <label htmlFor="fullName" className="block font-bold">
               Fullname
             </label>
             <input
@@ -36,7 +36,7 @@ export default function EmployeeForm() {
         control={form.control}
         render={({ field, fieldState }) => (
           <div className="space-y-1.5">
-            <label htmlFor="email" className="block text-sm font-medium">
+            <label htmlFor="email" className="block font-bold">
               Email Address
             </label>
             <input
@@ -58,7 +58,7 @@ export default function EmployeeForm() {
         control={form.control}
         render={({ field, fieldState }) => (
           <div className="space-y-1.5">
-            <label htmlFor="salary" className="block text-sm font-medium">
+            <label htmlFor="salary" className="block font-bold">
               Salary
             </label>
             <input
@@ -82,7 +82,7 @@ export default function EmployeeForm() {
         control={form.control}
         render={({ field, fieldState }) => (
           <div className="space-y-1.5">
-            <label htmlFor="dateOfBirth" className="block text-sm font-medium">
+            <label htmlFor="dateOfBirth" className="block font-bold">
               Date Of Birth
             </label>
             <input
@@ -105,7 +105,7 @@ export default function EmployeeForm() {
         control={form.control}
         render={({ field: { onChange, value, name }, fieldState }) => (
           <div className="space-y-1.5">
-            <label className="block text-sm font-medium">Gender</label>
+            <label className="block font-bold">Gender</label>
             <div className="flex gap-4 mt-1">
               {["Male", "Female"].map((option) => (
                 <label key={option} className="flex items-center gap-2 cursor-pointer">
@@ -133,7 +133,7 @@ export default function EmployeeForm() {
         control={form.control}
         render={({ field, fieldState }) => (
           <div className="space-y-1.5">
-            <label htmlFor="employmentType" className="block text-sm font-medium">
+            <label htmlFor="employmentType" className="block font-bold">
               Employment Status
             </label>
             <select
@@ -148,6 +148,43 @@ export default function EmployeeForm() {
               <option value="Contract">Contract</option>
             </select>
             {fieldState.error && <p className="text-red-500 text-xs">{fieldState.error.message}</p>}
+          </div>
+        )}
+      />
+
+      {/* Avatar (File Input) */}
+      <Controller
+        name="avatar"
+        control={form.control}
+        render={({ field: { value, onChange, ref, ...fieldProps }, fieldState }) => (
+          <div className="space-y-1.5">
+            <input
+              {...fieldProps}
+              id="avatar"
+              type="file"
+              accept="image/jpeg, image/jpg, image/png, image/webp"
+              disabled={isPending}
+              ref={ref}
+              value=""
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                onChange(file ?? undefined);
+              }}
+              className="absolute w-0 h-0 opacity-0 pointer-events-none"
+            />
+            <h6>Avatar</h6>
+            <div className="w-full rounded-full bg-neutral-100 p-2 pl-4 flex items-center justify-between">
+              <p className={`line-clamp-1 ${!value ? "text-neutral-500" : "text-black"}`}>
+                {value instanceof File ? value.name : "Upload avatar here..."}
+              </p>
+              <label
+                htmlFor="avatar"
+                className="inline-block rounded-full bg-neutral-800 hover:bg-neutral-700 py-2 px-3 text-white cursor-pointer text-sm"
+              >
+                {value ? "Change" : "Upload"}
+              </label>
+            </div>
+            {value && fieldState.error && <p className="text-red-500 text-xs">{fieldState.error.message}</p>}
           </div>
         )}
       />
