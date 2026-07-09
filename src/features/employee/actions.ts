@@ -1,7 +1,7 @@
 "use server";
 
 import prisma from "@/libs/prisma";
-import { deleteFile, uploadFile } from "@/utils/file";
+// import { deleteFile, uploadFile } from "@/utils/file";
 import { formatZodError } from "@/libs/zod";
 import { employeeSchema, EmployeeInput } from "./schemas";
 import { ActionResponse } from "@/types";
@@ -32,9 +32,10 @@ export async function createEmployee(data: EmployeeInput): Promise<ActionRespons
       };
     }
 
-    const avatar = await uploadFile({ file: validData.avatar, uploadPath: "/uploads/images/" });
+    // const avatar = await uploadFile({ file: validData.avatar, uploadPath: "/uploads/images/" });
+    // await prisma.employee.create({ data: { ...validData, avatar } });
 
-    await prisma.employee.create({ data: { ...validData, avatar } });
+    await prisma.employee.create({ data: validData });
 
     return { success: true, message: `Employee successfully created!` };
   } catch (error) {
@@ -51,7 +52,7 @@ export async function deleteEmployee(id: number) {
       return { success: false, message: "Employee not found! Invalid ID." };
     }
 
-    await deleteFile(user.avatar);
+    // await deleteFile(user.avatar);
     await prisma.employee.deleteMany({ where: { id } });
 
     return { success: true, message: `Employee successfully deleted!` };

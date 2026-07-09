@@ -9,9 +9,6 @@ export async function getAllEmployees() {
         id: true,
         fullName: true,
         email: true,
-        avatar: true,
-        gender: true,
-        employmentType: true,
       },
     });
   } catch (error) {
