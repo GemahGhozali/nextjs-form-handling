@@ -1,7 +1,7 @@
 "use client";
 
-import { useEmployeeForm } from "@/features/employee/hooks";
 import { Controller } from "react-hook-form";
+import { useEmployeeForm } from "@/features/employee/hooks";
 
 export default function EmployeeForm() {
   const { form, onSubmit, isPending, result } = useEmployeeForm();
@@ -122,6 +122,31 @@ export default function EmployeeForm() {
                 </label>
               ))}
             </div>
+            {fieldState.error && <p className="text-red-500 text-xs">{fieldState.error.message}</p>}
+          </div>
+        )}
+      />
+
+      {/* Employment Type (Select) */}
+      <Controller
+        name="employmentType"
+        control={form.control}
+        render={({ field, fieldState }) => (
+          <div className="space-y-1.5">
+            <label htmlFor="employmentType" className="block text-sm font-medium">
+              Employment Status
+            </label>
+            <select
+              {...field}
+              id="employmentType"
+              disabled={isPending}
+              value={field.value ?? "FullTime"}
+              className="w-full rounded-full bg-neutral-100 py-3 px-4 outline-none cursor-pointer disabled:cursor-not-allowed"
+            >
+              <option value="FullTime">Full Time</option>
+              <option value="PartTime">Part Time</option>
+              <option value="Contract">Contract</option>
+            </select>
             {fieldState.error && <p className="text-red-500 text-xs">{fieldState.error.message}</p>}
           </div>
         )}

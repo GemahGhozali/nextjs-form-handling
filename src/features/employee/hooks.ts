@@ -19,6 +19,7 @@ export function useEmployeeForm() {
       salary: undefined,
       dateOfBirth: undefined,
       gender: "Male",
+      employmentType: "FullTime",
     },
   });
 
