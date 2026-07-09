@@ -5,6 +5,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createEmployee, deleteEmployee } from "./actions";
 import { getAllEmployees } from "./queries";
 import { employeeSchema, EmployeeInput } from "./schemas";
+import { ActionResponse } from "@/types";
 
 export function useEmployeeForm() {
   const queryClient = useQueryClient();
@@ -15,27 +16,30 @@ export function useEmployeeForm() {
     defaultValues: {
       fullName: "",
       email: "",
-      age: undefined,
-      salary: undefined,
-      dateOfBirth: undefined,
-      gender: "Male",
-      employmentType: "FullTime",
-      avatar: undefined,
     },
   });
 
   const { mutate, isPending, data } = useMutation({
-    mutationFn: (data: EmployeeInput) => createEmployee(data),
+    mutationFn: async (data: EmployeeInput) => {
+      const response = await createEmployee(data);
+      if (!response.success) throw response;
+      return response;
+    },
+
     onSuccess: (response) => {
-      if (!response.success && response.errors) {
-        return Object.entries(response.errors).forEach(([field, message]) => {
+      form.reset();
+      toast.success(response.message);
+      queryClient.invalidateQueries({ queryKey: ["employee"] });
+    },
+
+    onError: (response: ActionResponse) => {
+      if (response.errors) {
+        Object.entries(response.errors).forEach(([field, message]) => {
           form.setError(field as keyof EmployeeInput, { type: "server", message: message });
         });
       }
 
-      form.reset();
-      toast.success(response.message);
-      queryClient.invalidateQueries({ queryKey: ["employee"] });
+      toast.error(response.message);
     },
   });
 
@@ -55,11 +59,17 @@ export function useDeleteEmployee() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (id: number) => deleteEmployee(id),
+    mutationFn: async (id: number) => {
+      const response = await deleteEmployee(id);
+      if (!response.success) throw response;
+      return response;
+    },
+
     onSuccess: (response) => {
-      if (!response.success) return toast.error(response.message);
       toast.success(response.message);
       queryClient.invalidateQueries({ queryKey: ["employee"] });
     },
+
+    onError: (response: ActionResponse) => toast.error(response.message),
   });
 }
