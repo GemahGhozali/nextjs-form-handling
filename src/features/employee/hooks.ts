@@ -11,6 +11,7 @@ export function useEmployeeForm() {
 
   const form = useForm<EmployeeInput>({
     resolver: zodResolver(employeeSchema),
+    mode: "onTouched",
     defaultValues: {
       fullName: "",
       email: "",
