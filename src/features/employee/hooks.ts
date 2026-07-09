@@ -1,8 +1,8 @@
 import toast from "react-hot-toast";
 import { useForm } from "react-hook-form";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { createEmployee } from "./actions";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { createEmployee, deleteEmployee } from "./actions";
 import { getAllEmployees } from "./queries";
 import { employeeSchema, EmployeeInput } from "./schemas";
 
@@ -47,5 +47,21 @@ export function useEmployees() {
   return useQuery({
     queryKey: ["employee"],
     queryFn: getAllEmployees,
+  });
+}
+
+export function useDeleteEmployee() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (id: number) => {
+      await new Promise((resolve) => setTimeout(resolve, 3000));
+      return await deleteEmployee(id);
+    },
+    onSuccess: (response) => {
+      if (!response.success) return toast.error(response.message);
+      toast.success(response.message);
+      queryClient.invalidateQueries({ queryKey: ["employee"] });
+    },
   });
 }
