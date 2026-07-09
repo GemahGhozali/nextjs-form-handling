@@ -1,7 +1,7 @@
 "use server";
 
 import prisma from "@/libs/prisma";
-import { uploadFile } from "@/utils/file";
+import { deleteFile, uploadFile } from "@/utils/file";
 import { formatZodError } from "@/libs/zod";
 import { employeeSchema, EmployeeInput } from "./schemas";
 import { ActionResponse } from "@/types";
@@ -13,7 +13,7 @@ export async function createEmployee(data: EmployeeInput): Promise<ActionRespons
     if (!validated.success) {
       return {
         success: false,
-        message: "Data yang dikirim tidak valid!",
+        message: "Employee data not valid!",
         errors: formatZodError(validated.error),
       };
     }
@@ -25,9 +25,9 @@ export async function createEmployee(data: EmployeeInput): Promise<ActionRespons
     if (emailExist) {
       return {
         success: false,
-        message: "Gagal menambah karyawan baru!",
+        message: "Failed to create new employee!",
         errors: {
-          email: "Email sudah terdaftar, silahkan coba email lain",
+          email: "Email already registered, please try different email.",
         },
       };
     }
@@ -36,9 +36,27 @@ export async function createEmployee(data: EmployeeInput): Promise<ActionRespons
 
     await prisma.employee.create({ data: { ...validData, avatar } });
 
-    return { success: true, message: `Karyawan berhasil ditambahkan!` };
+    return { success: true, message: `Employee successfully created!` };
   } catch (error) {
     console.error("Server Error:", error);
-    return { success: false, message: "Terjadi kesalahan pada server!" };
+    return { success: false, message: "Something went wrong in server!" };
+  }
+}
+
+export async function deleteEmployee(id: number) {
+  try {
+    const user = await prisma.employee.findUnique({ where: { id } });
+
+    if (!user) {
+      return { success: false, message: "Employee not found! Invalid ID." };
+    }
+
+    await deleteFile(user.avatar);
+    await prisma.employee.deleteMany({ where: { id } });
+
+    return { success: true, message: `Employee successfully deleted!` };
+  } catch (error) {
+    console.error("Server Error:", error);
+    return { success: false, message: "Something went wrong in server!" };
   }
 }
