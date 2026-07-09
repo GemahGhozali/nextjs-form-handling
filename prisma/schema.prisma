@@ -24,7 +24,7 @@ model Employee {
   email          String         @unique
   salary         Int
   dateOfBirth    DateTime       @db.Date
-  // gender         Gender
+  gender         Gender
   // employmentType EmploymentType
   // avatar         String
   createdAt      DateTime       @default(now())

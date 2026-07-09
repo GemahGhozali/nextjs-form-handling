@@ -18,6 +18,7 @@ export function useEmployeeForm() {
       email: "",
       salary: undefined,
       dateOfBirth: undefined,
+      gender: "Male",
     },
   });
 

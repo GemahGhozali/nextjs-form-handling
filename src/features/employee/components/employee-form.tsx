@@ -8,6 +8,7 @@ export default function EmployeeForm() {
 
   return (
     <form onSubmit={onSubmit} className="flex-1 space-y-6 p-6 bg-white rounded-4xl shadow-sm">
+      {/* Fullname (Text Input) */}
       <Controller
         name="fullName"
         control={form.control}
@@ -29,6 +30,7 @@ export default function EmployeeForm() {
         )}
       />
 
+      {/* Email (Email Input) */}
       <Controller
         name="email"
         control={form.control}
@@ -50,6 +52,7 @@ export default function EmployeeForm() {
         )}
       />
 
+      {/* Salary (Number Input) */}
       <Controller
         name="salary"
         control={form.control}
@@ -73,6 +76,7 @@ export default function EmployeeForm() {
         )}
       />
 
+      {/* Date Of Birth (Date Input) */}
       <Controller
         name="dateOfBirth"
         control={form.control}
@@ -90,6 +94,34 @@ export default function EmployeeForm() {
               value={field.value instanceof Date ? field.value.toISOString().split("T")[0] : ""}
               onChange={(e) => field.onChange(e.target.value !== "" ? e.target.valueAsDate : undefined)}
             />
+            {fieldState.error && <p className="text-red-500 text-xs">{fieldState.error.message}</p>}
+          </div>
+        )}
+      />
+
+      {/* Gender (Radio Button) */}
+      <Controller
+        name="gender"
+        control={form.control}
+        render={({ field: { onChange, value, name }, fieldState }) => (
+          <div className="space-y-1.5">
+            <label className="block text-sm font-medium">Gender</label>
+            <div className="flex gap-4 mt-1">
+              {["Male", "Female"].map((option) => (
+                <label key={option} className="flex items-center gap-2 cursor-pointer">
+                  <input
+                    type="radio"
+                    name={name}
+                    value={option}
+                    checked={value === option}
+                    disabled={isPending}
+                    onChange={() => onChange(option)}
+                    className="accent-blue-600"
+                  />
+                  <span className="text-sm">{option}</span>
+                </label>
+              ))}
+            </div>
             {fieldState.error && <p className="text-red-500 text-xs">{fieldState.error.message}</p>}
           </div>
         )}
