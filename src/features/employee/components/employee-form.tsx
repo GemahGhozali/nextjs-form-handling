@@ -50,6 +50,29 @@ export default function EmployeeForm() {
         )}
       />
 
+      <Controller
+        name="salary"
+        control={form.control}
+        render={({ field, fieldState }) => (
+          <div className="space-y-1.5">
+            <label htmlFor="salary" className="block text-sm font-medium">
+              Salary
+            </label>
+            <input
+              {...field}
+              id="salary"
+              type="number"
+              disabled={isPending}
+              className="w-full rounded-full bg-neutral-100 py-3 px-4"
+              placeholder="Enter salary here..."
+              value={field.value ?? ""}
+              onChange={(e) => field.onChange(e.target.value !== "" ? e.target.valueAsNumber : undefined)}
+            />
+            {fieldState.error && <p className="text-red-500 text-xs">{fieldState.error.message}</p>}
+          </div>
+        )}
+      />
+
       {/* Submit Button */}
       <button
         type="submit"

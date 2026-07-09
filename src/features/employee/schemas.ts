@@ -4,7 +4,7 @@ import z from "zod";
 export const employeeSchema = z.object({
   fullName: z.string().min(3, "Nama minimal 3 karakter").max(100, "Nama maksimal 100 karakter"),
   email: z.email("Format email tidak valid"),
-  // salary: z.number("Gaji wajib diisi").int("Gaji harus angka bulat").min(1000000, "Gaji minimal Rp 1.000.000"),
+  salary: z.number("Gaji wajib diisi").int("Gaji harus angka bulat").min(1000000, "Gaji minimal Rp 1.000.000"),
   // dateOfBirth: z.date("Tanggal lahir wajib diisi dengan format yang benar"),
   // gender: z.enum(Gender, "Gender harus dipilih antara 'Male' atau 'Female'"),
   // employmentType: z.enum(EmploymentType),

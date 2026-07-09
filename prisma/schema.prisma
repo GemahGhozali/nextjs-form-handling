@@ -22,7 +22,7 @@ model Employee {
   id             Int            @id @default(autoincrement())
   fullName       String         @db.VarChar(100)
   email          String         @unique
-  // salary         Int
+  salary         Int
   // dateOfBirth    DateTime       @db.Date
   // gender         Gender
   // employmentType EmploymentType

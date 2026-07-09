@@ -16,6 +16,7 @@ export function useEmployeeForm() {
     defaultValues: {
       fullName: "",
       email: "",
+      salary: undefined,
     },
   });
 
