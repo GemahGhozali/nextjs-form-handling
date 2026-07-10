@@ -5,12 +5,8 @@ import prisma from "@/libs/prisma";
 export async function getAllEmployees() {
   try {
     return prisma.employee.findMany({
-      select: {
-        id: true,
-        fullName: true,
-        email: true,
-        avatar: true,
-      },
+      omit: { createdAt: true, updatedAt: true },
+      orderBy: { createdAt: "asc" },
     });
   } catch (error) {
     console.log(error);
