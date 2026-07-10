@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { useEmployees } from "../hooks";
 import { EmployeeListItem } from "../types";
 import { ModalHandle } from "@/components/modal";
@@ -10,20 +10,23 @@ import EmployeeListEmpty from "./employee-list-empty";
 import EmployeeListError from "./employee-list-error";
 import DeleteEmployeeModal from "./delete-employee-modal";
 
-export default function EmployeeList() {
+interface EmployeeListProps {
+  selectedEmployee?: EmployeeListItem;
+  onSelectEmployee: (employee: EmployeeListItem | undefined) => void;
+}
+
+export default function EmployeeList({ selectedEmployee, onSelectEmployee }: EmployeeListProps) {
   const { data, isPending, isFetching, isError, refetch } = useEmployees();
 
   const deleteModalRef = useRef<ModalHandle>(null);
 
-  const [selectedEmployee, setSelectedEmployee] = useState<EmployeeListItem | null>(null);
-
   const handleOpenDeleteModal = (employee: EmployeeListItem) => {
-    setSelectedEmployee(employee);
+    onSelectEmployee(employee);
     deleteModalRef.current?.openModal();
   };
 
   const handleCloseDeleteModal = () => {
-    setSelectedEmployee(null);
+    onSelectEmployee(undefined);
     deleteModalRef.current?.closeModal();
   };
 
@@ -37,7 +40,12 @@ export default function EmployeeList() {
     return (
       <div className="grid gap-6">
         {data.map((employee) => (
-          <EmployeeCard key={employee.id} employee={employee} onDelete={() => handleOpenDeleteModal(employee)} />
+          <EmployeeCard
+            key={employee.id}
+            employee={employee}
+            onEdit={() => onSelectEmployee(employee)}
+            onDelete={() => handleOpenDeleteModal(employee)}
+          />
         ))}
       </div>
     );

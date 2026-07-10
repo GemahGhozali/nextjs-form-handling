@@ -1,10 +1,16 @@
 "use client";
 
 import { Controller } from "react-hook-form";
+import { EmployeeListItem } from "../types";
 import { useEmployeeForm } from "@/features/employee/hooks";
 
-export default function EmployeeForm() {
-  const { form, onSubmit, isPending, result } = useEmployeeForm();
+interface EmployeeFormProps {
+  employeeToEdit?: EmployeeListItem;
+  resetEmployeeState: () => void;
+}
+
+export default function EmployeeForm({ employeeToEdit, resetEmployeeState }: EmployeeFormProps) {
+  const { form, isPending, result, onSubmit, resetForm } = useEmployeeForm({ employeeToEdit, resetEmployeeState });
 
   return (
     <form onSubmit={onSubmit} className="flex-1 space-y-6 p-6 bg-white rounded-4xl shadow-sm">
@@ -15,7 +21,7 @@ export default function EmployeeForm() {
         render={({ field, fieldState }) => (
           <div className="space-y-1.5">
             <label htmlFor="fullName" className="block font-bold">
-              Fullname
+              Fullname <span className="text-red-600">*</span>
             </label>
             <input
               {...field}
@@ -37,7 +43,7 @@ export default function EmployeeForm() {
         render={({ field, fieldState }) => (
           <div className="space-y-1.5">
             <label htmlFor="email" className="block font-bold">
-              Email Address
+              Email Address <span className="text-red-600">*</span>
             </label>
             <input
               {...field}
@@ -59,7 +65,7 @@ export default function EmployeeForm() {
         render={({ field, fieldState }) => (
           <div className="space-y-1.5">
             <label htmlFor="salary" className="block font-bold">
-              Salary
+              Salary <span className="text-red-600">*</span>
             </label>
             <input
               {...field}
@@ -83,7 +89,7 @@ export default function EmployeeForm() {
         render={({ field, fieldState }) => (
           <div className="space-y-1.5">
             <label htmlFor="dateOfBirth" className="block font-bold">
-              Date Of Birth
+              Date Of Birth <span className="text-red-600">*</span>
             </label>
             <input
               {...field}
@@ -105,7 +111,9 @@ export default function EmployeeForm() {
         control={form.control}
         render={({ field: { onChange, value, name }, fieldState }) => (
           <div className="space-y-1.5">
-            <label className="block font-bold">Gender</label>
+            <label className="block font-bold">
+              Gender <span className="text-red-600">*</span>
+            </label>
             <div className="flex gap-4 mt-1">
               {["Male", "Female"].map((option) => (
                 <label key={option} className="flex items-center gap-2 cursor-pointer">
@@ -134,7 +142,7 @@ export default function EmployeeForm() {
         render={({ field, fieldState }) => (
           <div className="space-y-1.5">
             <label htmlFor="employmentType" className="block font-bold">
-              Employment Status
+              Employment Status <span className="text-red-600">*</span>
             </label>
             <select
               {...field}
@@ -172,14 +180,16 @@ export default function EmployeeForm() {
               }}
               className="absolute w-0 h-0 opacity-0 pointer-events-none"
             />
-            <h6>Avatar</h6>
+            <h6>
+              Avatar <span className="text-red-600">*</span>
+            </h6>
             <div className="w-full rounded-full bg-neutral-100 p-2 pl-4 flex items-center justify-between">
               <p className={`line-clamp-1 ${!value ? "text-neutral-500" : "text-black"}`}>
-                {value instanceof File ? value.name : "Upload avatar here..."}
+                {value instanceof File ? value.name : typeof value === "string" && value ? "(Previous Avatar)" : "Upload avatar here..."}
               </p>
               <label
                 htmlFor="avatar"
-                className="inline-block rounded-full bg-neutral-800 hover:bg-neutral-700 py-2 px-3 text-white cursor-pointer text-sm"
+                className="inline-block rounded-full bg-blue-100 hover:bg-blue-200/80 py-2 px-3 text-blue-600 font-medium cursor-pointer text-sm"
               >
                 {value ? "Change" : "Upload"}
               </label>
@@ -190,13 +200,26 @@ export default function EmployeeForm() {
       />
 
       {/* Submit Button */}
-      <button
-        type="submit"
-        disabled={isPending || !form.formState.isValid}
-        className="w-full bg-blue-600 text-white p-3 rounded-xl hover:bg-blue-700 disabled:bg-neutral-300 font-medium"
-      >
-        {isPending ? "Creating..." : "Add Employee"}
-      </button>
+      <div className="space-y-4">
+        <button
+          type="submit"
+          disabled={isPending || !form.formState.isValid}
+          className="w-full bg-blue-600 text-white px-4 py-3 rounded-xl hover:bg-blue-700 disabled:bg-neutral-300 font-medium"
+        >
+          {isPending ? "Creating..." : employeeToEdit ? "Edit Employee" : "Add Employee"}
+        </button>
+
+        {employeeToEdit && (
+          <button
+            type="button"
+            onClick={resetForm}
+            disabled={isPending}
+            className="w-full px-4 py-3 rounded-xl bg-neutral-100 hover:bg-neutral-200 font-medium"
+          >
+            Cancel Edit
+          </button>
+        )}
+      </div>
 
       {/* General Error Message */}
       {result && !result.success && !result.errors && (

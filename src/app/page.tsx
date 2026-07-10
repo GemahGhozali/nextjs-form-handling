@@ -1,11 +1,9 @@
-import EmployeeForm from "@/features/employee/components/employee-form";
-import EmployeeList from "@/features/employee/components/employee-list";
+import EmployeeContent from "@/features/employee/components/employee-content";
 
-export default function Home() {
+export default function EmployeePage() {
   return (
     <main className="p-8 flex items-start gap-8">
-      <EmployeeList />
-      <EmployeeForm />
+      <EmployeeContent />
     </main>
   );
 }

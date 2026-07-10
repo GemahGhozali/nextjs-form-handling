@@ -8,7 +8,7 @@ import { useDeleteEmployee } from "../hooks";
 
 interface DeleteEmployeeModalProps {
   ref: RefObject<ModalHandle | null>;
-  employee: EmployeeListItem | null;
+  employee?: EmployeeListItem;
   onClose: () => void;
 }
 
