@@ -42,6 +42,52 @@ export async function createEmployee(data: EmployeeInput): Promise<ActionRespons
   }
 }
 
+export async function editEmployee(id: number, data: EmployeeInput): Promise<ActionResponse> {
+  try {
+    const validated = employeeSchema.safeParse(data);
+
+    if (!validated.success) {
+      return {
+        success: false,
+        message: "Employee data not valid!",
+        errors: formatZodError(validated.error),
+      };
+    }
+
+    const validData = validated.data;
+
+    const currentEmployee = await prisma.employee.findUnique({ where: { id } });
+
+    if (!currentEmployee) return { success: false, message: "Employee not found!" };
+
+    const emailExist = await prisma.employee.findFirst({ where: { email: validData.email, id: { not: id } } });
+
+    if (emailExist) {
+      return {
+        success: false,
+        message: "Failed to edit employee!",
+        errors: {
+          email: "Email already registered, please try different email.",
+        },
+      };
+    }
+
+    let finalAvatarPath = currentEmployee.avatar;
+
+    if (validData.avatar instanceof File) {
+      await deleteFile(currentEmployee.avatar);
+      finalAvatarPath = await uploadFile({ file: validData.avatar, uploadPath: "/uploads/images/" });
+    }
+
+    await prisma.employee.update({ where: { id }, data: { ...validData, avatar: finalAvatarPath } });
+
+    return { success: true, message: "Employee successfully edited!" };
+  } catch (error) {
+    console.error("Server Error:", error);
+    return { success: false, message: "Something went wrong in server!" };
+  }
+}
+
 export async function deleteEmployee(id: number) {
   try {
     const user = await prisma.employee.findUnique({ where: { id } });
